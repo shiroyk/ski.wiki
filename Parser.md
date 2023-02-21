@@ -14,12 +14,12 @@ body: { gq: '#hnmain tbody -> slice(2) -> join('')' }
 ```
 ## Build in functions
 ### Get
-Get returns the value associated with this [context](#context) for key.
+Get returns the value associated with this [[Context|context]] for key.
 ```yaml
 title: { gq: get(titleText) }
 ```
 ### Set
-Set value associated with key to the [context](#context).
+Set value associated with key to the [[Context|context]].
 The first argument is the key, and the second argument is value.
 If the value is present will store the previous execute result.
 ```yaml
@@ -180,11 +180,12 @@ Connection: close
 ### Content
 **content** is the result of the previous parser execution.
 ### Cat
-**cat** is the [context](#context) of the task, it has the following methods:
+**cat** is the [[Context|context]] of the task, it has the following methods:
 - log
 - getVar
 - setVar
 - clearVar
+- cancel
 - getString
 - getStrings
 - getElement
