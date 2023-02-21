@@ -1,0 +1,1 @@
+The **Model** consists of a **[Source](#source)** and a **[Schema](#schema)**.
