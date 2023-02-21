@@ -190,6 +190,38 @@ Connection: close
 - getStrings
 - getElement
 - getElements
+#### log
+log information to the task context.
+#### getVar, setVar, clearVar, cancel
+see [[Context|context]]
+#### getString
+getString gets the string of the content with the given arguments.
+```js
+let content = `<ul><li>1</li><li>2</li></ul>`;
+cat.getString('gq', content, 'ul li');
+// output 1\n2
+```
+#### getStrings
+getStrings gets the strings of the content with the given arguments.
+```js
+let content = `<ul><li>1</li><li>2</li></ul>`;
+cat.getStrings('gq', content, 'ul li');
+// output ["1", "2"]
+```
+#### getElement
+getElement gets the element of the content with the given arguments.
+```js
+let content = `<ul><li>1</li><li>2</li></ul>`;
+cat.getString('gq', content, 'ul li');
+// output "<li>1</li>\n<li>2</li>"
+```
+#### getElements
+getElements gets the elements of the content with the given arguments.
+```js
+let content = `<ul><li>1</li><li>2</li></ul>`;
+cat.getString('gq', content, 'ul li');
+// output ["<li>1</li>", "<li>2</li>"]
+```
 ## Example
 ```yaml
 body:
