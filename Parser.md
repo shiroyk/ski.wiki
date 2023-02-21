@@ -1,0 +1,244 @@
+**Parser** is used to parse the rules.
+The following parsers are built in:
+ - [gq](#gq)
+ - [js](#js)
+ - [json](#json)
+ - [regex](#regex)
+ - [xpath](#xpath)
+## gq
+**gq** depends on the [Goquery](https://github.com/PuerkitoBio/goquery) library.
+### Syntax
+**gq** syntax consists of selectors and functions and is separated by **->**.
+```yaml
+body: { gq: '#hnmain tbody -> slice(2) -> join('')' }
+```
+### Build in functions
+#### Get
+Get returns the value associated with this [context](#context) for key.
+```yaml
+title: { gq: get(titleText) }
+```
+#### Set
+Set value associated with key to the [context](#context). 
+The first argument is the key, and the second argument is value.
+If the value is present will store the previous execute result.
+```yaml
+title: { gq: .title -> text -> set(titleText) }
+```
+#### Text
+Text gets the combined text contents of each element in the set of matched
+elements, including their descendants.
+```yaml
+body: { gq: .body -> text }
+```
+#### Join
+Join the text with the separator, if not present separator uses the default separator ", ".
+```yaml
+tag: { gq: .tag -> join(' - ') }
+```
+#### Attr
+Attr gets the specified attribute's value for the first element in the Selection.
+The first argument is the name of the attribute, the second is the default value.
+```yaml
+name: { gq: .img -> attr(title) }
+img: { gq: .img -> attr(src, 'http://localhost/noimage') }
+```
+#### Href
+Href gets the href attribute's value, if URL is not absolute get the base URL from context
+and return the absolute URL.
+```yaml
+a: { gq: a -> href }
+```
+#### Html
+Html the first argument is outer.
+If true returns the outer HTML rendering of the first item in
+the selection - that is, the HTML including the first element's
+tag and attributes, or gets the HTML contents of the first element
+in the set of matched elements. It includes text and comment nodes.
+```yaml
+element: { gq: .body div -> html }
+```
+#### Prev
+Prev gets the immediately preceding sibling of each element in the Selection.
+If present selector gets all preceding siblings of each element up to but not
+including the element matched by the selector.
+```yaml
+element: { gq: ul:last-child -> prev }
+```
+#### Next
+Next gets the immediately following sibling of each element in the Selection.
+If present selector gets all following siblings of each element up to but not
+including the element matched by the selector.
+```yaml
+element: { gq: ul:first-child -> next }
+```
+#### Slice
+Slice reduces the set of matched elements to a subset specified by a range
+of indices. The start index is 0-based and indicates the index of the first
+element to select. The end index is 0-based and indicates the index at which
+the elements stop being selected (the end index is not selected).
+
+If the end index is not specified reduces the set of matched elements to the one at the
+specified start index.
+
+The indices may be negative, in which case they represent an offset from the
+end of the selection.
+```yaml
+element1: { gq: ul li -> slice(3) }
+element2: { gq: ul li -> slice(3, 6) }
+element3: { gq: ul li -> slice(-1) }
+```
+#### Child
+Child gets the child elements of each element in the Selection.
+If present the selector will return filtered by the specified selector.
+```yaml
+element1: { gq: .body -> child }
+element2: { gq: .body -> child(.title) }
+```
+#### Parent
+Parent gets the parent of each element in the Selection.
+If present the selector will return filtered by a selector.
+```yaml
+element1: { gq: .title -> parent }
+element2: { gq: .title -> parent(.body) }
+```
+#### Parents
+Parents get the ancestors of each element in the current Selection.
+If present the selector will return filtered by a selector.
+```yaml
+element1: { gq: li -> parents }
+element2: { gq: li -> parents(ul) }
+```
+## Js
+**js** depends on the [goja](https://github.com/dop251/goja) library.
+### Global Modules
+ - [require](#require)
+ - [console](#console)
+#### Require
+js module **require** implements the CommonJS modules require.
+**require** can load under node_modules directory module files and remote modules.
+```js
+const localLodash = require("lodash");
+console.log(localLodash.VERSION);
+const remoteLodash = require("https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js");
+console.log(remoteLodash.VERSION);
+```
+#### Console
+console is a tool which is mainly used to log information.
+```js
+console.log("%s test", 1);
+```
+### Build in Modules
+These modules can be imported by cloudcat/*
+ - [cache](#cache)
+ - [cookie](#cookie)
+ - [http](#http)
+ - [shortener](#shortener)
+#### Cache
+**cache** is used to store data.
+```js
+const cache = require('cloudcat/cache');
+cache.set("cache1", "1");
+cache.del("cache1");
+cache.get("cache2");
+cache.setBytes("cache3", new Uint8Array([50]).buffer);
+cache.getBytes("cache3");
+```
+#### Cookie
+**cookie** manages storage and use of cookies in HTTP requests.
+```js
+const cookie = require('cloudcat/cookie');
+cookie.set("https://github.com", "max-age=3600;");
+cookie.get("https://github.com");
+cookie.del("https://github.com");
+```
+#### HTTP
+**http** fetch resources across the network and return a response object.
+```js
+const http = require('cloudcat/http');
+const url = "http://localhost"
+http.get(url);
+http.get(url, { "User-Agent": "cloudcat" });
+http.head(url);
+http.post(url, {'dark': 'o'}); // application/json
+http.post(url, new URLSearchParams({'key': 'foo'})); // application/x-www-form-url
+http.post(url, new FormData({"name": "foo", "file": new Uint8Array([226, 153, 130, 239, 184, 142]).buffer})); // multipart/form-data
+http.request('PUT', url, {"name": "bar"}, {"Authorization": "token 123456"})
+```
+#### Shortener
+**shortener** is URL shortener to reduce a long http request.
+```js
+const shortener = require('cloudcat/shortener');
+console.log(shortener.set(`POST http://localhost HTTP/2.0
+Pragma: no-cache
+Content-Type: application/octet-stream
+Connection: close
+
+{{ get "image" }}`));
+```
+### Environment variables
+#### Content
+**content** is the result of the previous parser execution.
+#### Cat
+**cat** is the [context](#context) of the task, it has the following methods:
+ - log
+ - getVar
+ - setVar
+ - clearVar
+ - getString
+ - getStrings
+ - getElement
+ - getElements
+### Example
+```yaml
+body:
+  type: string
+  rule:
+    - gq: "#hnmain tbody -> slice(2) -> child('tr:not(.spacer,.morespace,:last-child)')"
+      js: |
+        items = content.length ? content : []
+        items.reduce((acc, v, i, arr) => {
+          if (i % 2 === 0) {
+            acc.push(arr.slice(i, i + 2).join(''));
+          }
+          return acc;
+        }, [])
+```
+## JSON
+**json** depends on the [ojg](https://github.com/ohler55/ojg) library.
+### Example
+```yaml
+author: { json: $.store.book[0].author }
+```
+## Regex
+**regex** depends on the [regexp2](https://github.com/dlclark/regexp2) library.
+### Syntax
+**regex** syntax consists of find and replace and optional flags, separated by **/**.
+The following syntax is to find a to z replacing three characters with 1 starting from the third and ignore case.
+```
+/[a-z]/1/i{3,3}
+```
+The available flags are:
+ - i Ignore case
+ - m Multiple line
+ - n Explicit capture
+ - c Compiled
+ - s Single line
+ - x Ignore pattern whitespace
+ - r Right to left
+ - d Debug
+ - e ECMAScript
+ - u Unicode
+### Example
+```yaml
+author: 
+  rule: 
+    - json: $.store.book[0].author
+      regex: /[a-z]/1/i{3,3}
+```
+## Xpath
+**xpath** depends on the [htmlquery](https://github.com/antchfx/htmlquery) and [xpath](https://github.com/antchfx/xpath) library.
+### Example
+```yaml
+title: { xpath: '//div[@id="main"]/div[contains(@class, "row")]/text()' }
+```
