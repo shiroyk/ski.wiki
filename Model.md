@@ -1,6 +1,6 @@
 The **Model** consists of a **[Source](#source)** and a **[Schema](#schema)**.
 
-## Source
+# Source
 The **source** is the configuration of an extract task.
 ```yaml
 source:
@@ -13,7 +13,7 @@ source:
   header: # the request header
     user-agent: cloudcat
 ```
-## Schema
+# Schema
 Schema definitions a data structure.
 A schema has the following attributes.
  - type
@@ -21,7 +21,7 @@ A schema has the following attributes.
  - init
  - rule
  - properties
-### Type
+## Type
 The **type** keyword defines the type of property.
 Keyword must be one of the six primitive types string.
  - string
@@ -30,21 +30,21 @@ Keyword must be one of the six primitive types string.
  - boolean
  - object
  - array
-### Format
+## Format
 The **format** keyword defines the format of property.
 Keyword value is same as the **[type](#type)** keyword.
 The default formatter converts the string to the specified format type.
 If format type is object or array, the string will be deserialized using JSON..
-### Init
+## Init
 The **init** keyword defines the initial extract rules.
 If property **[type](#type)** isn't **object** or **array** can be omitted.
-### Rule
+## Rule
 The **rule** keyword defines the property's extract rules.
-### Properties
+## Properties
 The **properties** keyword defines the property's properties.
 If property **[type](#type)** isn't **object** or **array** can be omitted.
-### Example
-#### String
+## Example
+### String
 This schema defines an object with the **string** type properties.
 ```yaml
 title:
@@ -55,28 +55,28 @@ The above configuration can be abbreviated. **Only support the property is strin
 ```yaml
 title: { gq: foo }
 ```
-#### Number
+### Number
 This schema defines an object with the **number** type properties.
 ```yaml
 price:
   type: number
   rule: { gq: foo }
 ```
-#### Integer
+### Integer
 This schema defines an object with the **integer** type properties.
 ```yaml
 index:
   type: integer
   rule: { gq: foo }
 ```
-#### Boolean
+### Boolean
 This schema defines an object with the **boolean** type properties.
 ```yaml
 starred:
   type: boolean
   rule: { gq: foo }
 ```
-#### Object
+### Object
 This schema defines an object with the **object** type properties.
 ```yaml
 user:
@@ -87,7 +87,7 @@ user:
       type: integer
       rule: { gq: foo }
 ```
-#### Array
+### Array
 This schema defines an object with the **array** type properties.
 ```yaml
 book:
@@ -98,7 +98,7 @@ book:
       type: number
       rule: { gq: foo }
 ```
-#### Example
+### Example
 HackerNews
 ```yaml
 stories:
