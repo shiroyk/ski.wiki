@@ -133,7 +133,6 @@ These modules can be imported by cloudcat/*
 - [cache](#cache)
 - [cookie](#cookie)
 - [http](#http)
-- [shortener](#shortener)
 ### Cache
 **cache** is used to store data.
 ```js
@@ -164,17 +163,6 @@ http.post(url, {'dark': 'o'}); // application/json
 http.post(url, new URLSearchParams({'key': 'foo'})); // application/x-www-form-url
 http.post(url, new FormData({"name": "foo", "file": new Uint8Array([226, 153, 130, 239, 184, 142]).buffer})); // multipart/form-data
 http.request('PUT', url, {"name": "bar"}, {"Authorization": "token 123456"})
-```
-### Shortener
-**shortener** is URL shortener to reduce a long http request.
-```js
-const shortener = require('cloudcat/shortener');
-console.log(shortener.set(`POST http://localhost HTTP/2.0
-Pragma: no-cache
-Content-Type: application/octet-stream
-Connection: close
-
-{{ get "image" }}`));
 ```
 ## Environment variables
 ### Content
