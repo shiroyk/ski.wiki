@@ -133,6 +133,8 @@ These modules can be imported by cloudcat/*
 - [cache](#cache)
 - [cookie](#cookie)
 - [http](#http)
+- [crypto](#crypto)
+- [encoding](#encoding)
 ### Cache
 **cache** is used to store data.
 ```js
@@ -163,6 +165,112 @@ http.post(url, {'dark': 'o'}); // application/json
 http.post(url, new URLSearchParams({'key': 'foo'})); // application/x-www-form-url
 http.post(url, new FormData({"name": "foo", "file": new Uint8Array([226, 153, 130, 239, 184, 142]).buffer})); // multipart/form-data
 http.request('PUT', url, {"name": "bar"}, {"Authorization": "token 123456"})
+```
+### Crypto
+**crypto** collects common cryptographic algorithms.
+return an **Encoder** after decryption of encryption.
+It has the following methods, encode the result to:
+ - base64
+ - base64url
+ - base64rawurl
+ - hex
+ - string
+ - binary
+#### AES
+```js
+const crypto = require('cloudcat/crypto');
+let key = "1111111111111111";
+let iv = "1111111111111111";
+let text = "hello aes";
+let aes = crypto.aes(key, iv, 'AES/ECB/PKCS5');
+let result = aes.encrypt(text);
+aes.decrypt(result.binary()).string();
+```
+#### DES
+```js
+const crypto = require('cloudcat/crypto');
+let key = "11111111";
+let iv = "11111111";
+let text = "hello des";
+let des = crypto.des(key, iv, 'DES/CBC/PKCS5');
+let result = des.encrypt(text);
+des.decrypt(result.binary()).string();
+```
+#### TripleDES
+```js
+var key = "111111111111111111111111";
+var text = "hello des";
+var des = crypto.tripleDes(key, null, 'TripleDES/CBC/PKCS5');
+var result = des.encrypt(text);
+des.decrypt(result.binary()).string();
+```
+#### HMAC
+```js
+const crypto = require('cloudcat/crypto');
+crypto.hmac(algorithm, "a secret", "some data to hash").hex();
+```
+#### MD4
+```js
+const crypto = require('cloudcat/crypto');
+crypto.md4("hello world").hex();
+```
+#### MD5
+```js
+const crypto = require('cloudcat/crypto');
+crypto.md5("hello world").hex();
+```
+#### RandomBytes
+```js
+const crypto = require('cloudcat/crypto');
+crypto.randomBytes(5);
+```
+#### Ripemd160
+```js
+const crypto = require('cloudcat/crypto');
+crypto.ripemd160("hello world").hex();
+```
+#### Sha1
+```js
+const crypto = require('cloudcat/crypto');
+crypto.sha1("hello world").hex();
+```
+#### Sha256
+```js
+const crypto = require('cloudcat/crypto');
+crypto.sha256("hello world").hex();
+```
+#### Sha384
+```js
+const crypto = require('cloudcat/crypto');
+crypto.sha384("hello world").hex();
+```
+#### Sha512
+```js
+const crypto = require('cloudcat/crypto');
+crypto.sha512("hello world").hex();
+```
+#### Sha512_224
+```js
+const crypto = require('cloudcat/crypto');
+crypto.sha512_224("hello world").hex();
+```
+#### Sha512_256
+```js
+const crypto = require('cloudcat/crypto');
+crypto.sha512_256("hello world").hex();
+```
+### Encoding
+**encoding** collects common encoding algorithms.
+#### Base64
+```js
+const encoding = require('cloudcat/encoding');
+encoding.base64.encode('dankogai'); // ZGFua29nYWk=
+encoding.base64.encode('dankogai', true); // ZGFua29nYWk skip padding
+encoding.base64.encode('小飼弾'); // 5bCP6aO85by+
+encoding.base64.encodeURI('小飼弾'); // 5bCP6aO85by-
+encoding.base64.decode('5bCP6aO85by+'); // 小飼弾
+encoding.base64.decode('5bCP6aO85by-'); // 小飼弾
+// note .decodeURI() is unnecessary since it accepts both flavors
 ```
 ## Environment variables
 ### Content
