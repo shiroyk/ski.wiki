@@ -5,13 +5,13 @@ The **source** is the configuration of an extract task.
 ```yaml
 source:
   name: test # name of the model
-  url: https://example.com # url of the source
+  http: | # http request
+    https://example.com
+    user-agent: cloudcat
   proxy:  # one or more proxy
     - https://example1.com
     - https://example2.com
   timeout: 60s # the extract task timeout
-  header: # the request header
-    user-agent: cloudcat
 ```
 # Schema
 Schema definitions a data structure.
