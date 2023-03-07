@@ -47,84 +47,76 @@ If property **[type](#type)** isn't **object** or **array** can be omitted.
 ### String
 This schema defines an object with the **string** type properties.
 ```yaml
-title:
-  type: string
-  rule: { gq: foo }
+type: string
+rule: { gq: foo }
 ```
 The above configuration can be abbreviated. **Only support the property is string type**.
 ```yaml
-title: { gq: foo }
+{ gq: foo }
 ```
 ### Number
 This schema defines an object with the **number** type properties.
 ```yaml
-price:
-  type: number
-  rule: { gq: foo }
+type: number
+rule: { gq: foo }
 ```
 ### Integer
 This schema defines an object with the **integer** type properties.
 ```yaml
-index:
-  type: integer
-  rule: { gq: foo }
+type: integer
+rule: { gq: foo }
 ```
 ### Boolean
 This schema defines an object with the **boolean** type properties.
 ```yaml
-starred:
-  type: boolean
-  rule: { gq: foo }
+type: boolean
+rule: { gq: foo }
 ```
 ### Object
 This schema defines an object with the **object** type properties.
 ```yaml
-user:
-  type: object
-  properties:
-    name: { gq: foo }
-    star:
-      type: integer
-      rule: { gq: foo }
+type: object
+properties:
+  name: { gq: foo }
+  star:
+    type: integer
+    rule: { gq: foo }
 ```
 ### Array
 This schema defines an object with the **array** type properties.
 ```yaml
-book:
-  type: array
-  properties:
-    title: { gq: foo }
-    price:
-      type: number
-      rule: { gq: foo }
+type: array
+properties:
+  title: { gq: foo }
+  price:
+    type: number
+    rule: { gq: foo }
 ```
 ### Example
 HackerNews
 ```yaml
-stories:
-  type: array
-  init:
-    - gq: "#hnmain tbody -> slice(2) -> child('tr:not(.spacer,.morespace,:last-child)')"
-      js: |
-        items = content.length ? content : []
-        items.reduce((acc, v, i, arr) => {
+type: array
+init:
+  - gq: "#hnmain tbody -> slice(2) -> child('tr:not(.spacer,.morespace,:last-child)')"
+    js: |
+        content?.reduce((acc, v, i, arr) => {
           if (i % 2 === 0) {
             acc.push(arr.slice(i, i + 2).join(''));
           }
           return acc;
         }, [])
-  properties:
-    index:
-      type: integer
-      rule:
-        - gq: .rank
-          regex: /[^\d]/
-    title: { gq: .titleline>:first-child }
-    by: { gq: .hnuser }
-    age: { gq: .age }
-    comments:
-      type: integer
-      rule:
-        - gq: .subline>:last-child
-          regex: /[^\d]/
+properties:
+  index:
+    type: integer
+    rule:
+      - gq: .rank
+        regex: /[^\d]/
+  title: { gq: .titleline>:first-child }
+  by: { gq: .hnuser }
+  age: { gq: .age }
+  comments:
+    type: integer
+    rule:
+      - gq: .subline>:last-child
+        regex: /[^\d]/
 ```
