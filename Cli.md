@@ -1,11 +1,13 @@
 # API
-The random secret will be output after starting.
+If no secret is specified a random secret will be output.
 ```shell
-cloudcat
-# Secret: 2edd5f142c75454549ac33f23cbe91fb
+cloudcat -s cloudcat
+# Secret: cloudcat
 # Service start http://localhost:8080
+export SECRET=cloudcat
 ```
 ## /ping
+Test if the API service is working.
 ```shell
 curl --request GET \
   --url http://localhost:8080/ping \
