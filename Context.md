@@ -18,5 +18,5 @@ ClearValue clean all values.
 Logger returns the logger.
 # BaseURL
 BaseURL returns the base URL string.
-# RedirectURL
-RedirectURL returns the redirect URL string
+# URL
+URL returns the absolute URL string.
