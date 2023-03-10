@@ -18,7 +18,7 @@ The [HTTP Request](https://en.wikipedia.org/wiki/HTTP#HTTP/1.1_request_messages)
 ```http
 GET https://example.com HTTP/1.1
 ```
-When only the requested URL exists, the default request method is **GET** and the protocol version is 1.1.
+When only the requested URL exists, the default request method is **GET** and the protocol version is **HTTP/1.1**.
 ```
 https://example.com
 ```
