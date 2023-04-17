@@ -304,28 +304,28 @@ see [[Context|context]]
 getString gets the string of the content with the given arguments.
 ```js
 let content = `<ul><li>1</li><li>2</li></ul>`;
-cat.getString('gq', content, 'ul li');
+cat.getString('gq', 'ul li', content);
 // output 1\n2
 ```
 #### getStrings
 getStrings gets the strings of the content with the given arguments.
 ```js
 let content = `<ul><li>1</li><li>2</li></ul>`;
-cat.getStrings('gq', content, 'ul li');
+cat.getStrings('gq', 'ul li', content);
 // output ["1", "2"]
 ```
 #### getElement
 getElement gets the element of the content with the given arguments.
 ```js
 let content = `<ul><li>1</li><li>2</li></ul>`;
-cat.getString('gq', content, 'ul li');
+cat.getString('gq', 'ul li', content);
 // output "<li>1</li>\n<li>2</li>"
 ```
 #### getElements
 getElements gets the elements of the content with the given arguments.
 ```js
 let content = `<ul><li>1</li><li>2</li></ul>`;
-cat.getString('gq', content, 'ul li');
+cat.getString('gq', 'ul li', content);
 // output ["<li>1</li>", "<li>2</li>"]
 ```
 ## Example
