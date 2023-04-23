@@ -14,13 +14,11 @@ curl --request GET \
   --header "Authorization: Bearer $SECRET"
 ```
 ## /v1/run
-You can debug the parsing by adding headers **X-Debug**.
 ```shell
 curl --request POST \
   --url http://localhost:8080/v1/run \
   --header "Authorization: Bearer $SECRET" \
   --header 'Content-Type: text/yaml' \
-  --header 'X-Debug: 1' \
   --data 'source:
   name: HackerNews
   http: https://news.ycombinator.com/best
@@ -58,7 +56,6 @@ curl --request POST \
   --url http://localhost:8080/v1/run \
   --header "Authorization: Bearer $SECRET" \
   --header 'Content-Type: application/javascript' \
-  --header 'X-Debug: 1' \
   --data 'const http = require('\''cloudcat/http'\'');
 let res = http.get('\''https://news.ycombinator.com/best'\'');
 let stories = cat.getElements('\''gq'\'', res.string(), "#hnmain tbody -> slice(2) -> child('\''tr:not(.spacer,.morespace,:last-child)'\'')");
