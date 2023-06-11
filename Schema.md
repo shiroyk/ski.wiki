@@ -66,15 +66,21 @@ properties:
     type: integer
     rule: { gq: foo }
 ```
+use tag declaring the type or format.
+```yaml
+type: object
+properties:
+  name: { gq: foo }
+  star: !integer { gq: foo } # integer type
+  like: !string/boolean { gq: foo } # string type; format boolean
+```
 ### Array
 This schema defines an object with the **array** type properties.
 ```yaml
 type: array
 properties:
   title: { gq: foo }
-  price:
-    type: number
-    rule: { gq: foo }
+  price: !number { gq: foo }
 ```
 ### Example
 HackerNews
@@ -90,17 +96,13 @@ init:
           return acc;
         }, [])
 properties:
-  index:
-    type: integer
-    rule:
-      - gq: .rank
-        regex: /[^\d]/
+  index: !integer
+    - gq: .rank
+      regex: /[^\d]/
   title: { gq: .titleline>:first-child }
   by: { gq: .hnuser }
   age: { gq: .age }
-  comments:
-    type: integer
-    rule:
-      - gq: .subline>:last-child
-        regex: /[^\d]/
+  comments: !integer
+    - gq: .subline>:last-child
+      regex: /[^\d]/
 ```
