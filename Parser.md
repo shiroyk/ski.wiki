@@ -167,14 +167,25 @@ cookie.del("https://github.com");
 **http** fetch resources across the network and return a response object.
 ```js
 const http = require('cloudcat/http');
-const url = "http://localhost"
+const url = "http://localhost";
 http.get(url);
-http.get(url, { "User-Agent": "cloudcat" });
+http.get(url, { headers: { "User-Agent": "cloudcat" } });
 http.head(url);
-http.post(url, {'dark': 'o'}); // application/json
-http.post(url, new URLSearchParams({'key': 'foo'})); // application/x-www-form-url
-http.post(url, new FormData({"name": "foo", "file": new Uint8Array([226, 153, 130, 239, 184, 142]).buffer})); // multipart/form-data
-http.request('PUT', url, {"name": "bar"}, {"Authorization": "token 123456"})
+http.post(url, { body: {'dark': 'o'} }); // application/json
+http.post(url, { body: new URLSearchParams({'key': 'foo'}) }); // application/x-www-form-url
+http.post(url, { body: new FormData({"name": "foo", "file": new Uint8Array([226, 153, 130, 239, 184, 142]).buffer}) }); // multipart/form-data
+http.get(url, { proxy: "http://localhost"  }); // proxy
+```
+### Fetch
+**Fetch** fetch resources across the network and return a promise object.
+```js
+const url = "http://localhost";
+fetch(url, { method: 'custom' }).then(res => console.log(res));
+fetch(url, { proxy: "http://localhost" }).then(res => console.log(res));
+fetch(url, { signal: new AbortSignal(500) }) // request timeout 500ms
+const signal = new AbortSignal();
+fetch(url, { signal: signal }).catch(e => {});
+signal.abort(); // abort the request
 ```
 ### Crypto
 **crypto** collects common cryptographic algorithms.
