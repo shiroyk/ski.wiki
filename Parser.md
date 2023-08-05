@@ -124,6 +124,7 @@ properties:
 ## Global Modules
 - [require](#require)
 - [console](#console)
+- [fetch](#fetch)
 ### Require
 js module **require** implements the CommonJS modules require.
 **require** can load under node_modules directory module files and remote modules.
@@ -152,7 +153,7 @@ const cache = require('cloudcat/cache');
 cache.set("cache1", "1");
 cache.del("cache1");
 cache.get("cache2");
-cache.setBytes("cache3", new Uint8Array([50]).buffer);
+cache.setBytes("cache3", new Uint8Array([50]));
 cache.getBytes("cache3");
 ```
 ### Cookie
@@ -165,27 +166,59 @@ cookie.del("https://github.com");
 ```
 ### HTTP
 **http** fetch resources across the network and return a response object.
+list of method:
+ - get
+ - post
+ - put
+ - delete
+ - patch
+ - head
 ```js
 const http = require('cloudcat/http');
 const url = "http://localhost";
-http.get(url);
-http.get(url, { headers: { "User-Agent": "cloudcat" } });
-http.head(url);
+
+console.log(http.get(url).text());
+
+console.log(http.post(url).arrayBuffer());
+
+console.log(http.get(url, { headers: { "User-Agent": "cloudcat" } }).json());
+
+const res = http.head(url);
+console.log(res.ok);
+console.log(res.headers);
+console.log(res.status);
+
 http.post(url, { body: {'dark': 'o'} }); // application/json
+
 http.post(url, { body: new URLSearchParams({'key': 'foo'}) }); // application/x-www-form-url
-http.post(url, { body: new FormData({"name": "foo", "file": new Uint8Array([226, 153, 130, 239, 184, 142]).buffer}) }); // multipart/form-data
+
+http.post(url, { body: new FormData({"name": "foo", "file": new Uint8Array([226, 153, 130, 239, 184, 142])}) }); // multipart/form-data
+
 http.get(url, { proxy: "http://localhost"  }); // proxy
 ```
 ### Fetch
 **Fetch** fetch resources across the network and return a promise object.
 ```js
 const url = "http://localhost";
+
 fetch(url, { method: 'custom' }).then(res => console.log(res));
+
 fetch(url, { proxy: "http://localhost" }).then(res => console.log(res));
-fetch(url, { signal: new AbortSignal(500) }) // request timeout 500ms
-const signal = new AbortSignal();
-fetch(url, { signal: signal }).catch(e => {});
-signal.abort(); // abort the request
+
+fetch(url, { signal: AbortSignal.timeout(500) }); // request timeout 500ms
+
+const controller = new AbortController();
+fetch(url, { signal: controller.signal }).catch(e => {});
+controller.abort(); // abort the request
+console.log(controller.reason);
+
+fetch(url, { method: 'POST', body: new Uint8Array([97]) })
+.then(res => res.text())
+.then(body => console.log(body));
+
+fetch(url, { method: 'PUT', body: new URLSearchParams({'key': 'holy', 'value': 'fa'}), headers: {"id": 1} })
+.then(res => res.text())
+.then(body => console.log(body));
 ```
 ### Crypto
 **crypto** collects common cryptographic algorithms.
