@@ -1,1 +1,1 @@
-Welcome to the cloudcat wiki!
+Welcome to the ski wiki!
